@@ -253,49 +253,44 @@ template <> const char* to_char<snp_optype_e>(snp_optype_e v) {
 }
 
 template <> const char* to_char<dat_resptype_e>(dat_resptype_e v) {
-    switch(v) {
-    // case CompData_I: return "CompData_I";
-    // case DataSepResp_I: return "DataSepResp_I";
-    // case RespSepData_I: return "RespSepData_I";
-    // case CompData_UC: return "CompData_UC";
-    // case DataSepResp_UC: return "DataSepResp_UC";
-    // case RespSepData_UC: return "RespSepData_UC";
-    // case CompData_SC: return "CompData_SC";
-    // case DataSepResp_SC: return "DataSepResp_SC";
-    // case RespSepData_SC: return "RespSepData_SC";
-    case dat_resptype_e::CompData_UD_PD:
-        return "CompData_UD_PD";
-    case dat_resptype_e::CompData_SD_PD:
-        return "CompData_SD_PD";
-    case dat_resptype_e::Comp_I:
-        return "Comp_I";
-    case dat_resptype_e::Comp_UC:
-        return "Comp_UC";
-    case dat_resptype_e::Comp_SC:
-        return "Comp_SC";
-    // case CopyBackWrData_I: return "CopyBackWrData_I";
-    // case CopyBackWrData_UC: return "CopyBackWrData_UC";
-    // case CopyBackWrData_SC: return "CopyBackWrData_SC";
-    // case CopyBackWrData_UD_PD: return "CopyBackWrData_UD_PD";
-    // case CopyBackWrData_SD_PD: return "CopyBackWrData_SD_PD";
-    // case NonCopyBackWrData: return "NonCopyBackWrData";
-    // case NCBWrDataCompAck: return "NCBWrDataCompAck";
+    switch(static_cast<unsigned>(v)) {
+    case 0: // CompData_I, DataSepResp_I, RespSepData_I, SnpRespData_I, Comp_I, CopyBackWrData_I, NonCopyBackWrData, NCBWrDataCompAck
+        return "I";
+    case 1: // CompData_SC, DataSepResp_SC, RespSepData_SC, SnpRespData_SC, Comp_SC, CopyBackWrData_SC
+        return "SC";
+    case 2: //  CompData_UC, DataSepResp_UC, RespSepData_UC, SnpRespData_UC, SnpRespData_UD, SnpRespDataPtl_UD, Comp_UC, CopyBackWrData_UC
+        return "U";
+    case 3: // SnpRespData_SD
+        return "SD";
+    case 4: // SnpRespData_I_PD, SnpRespDataPtl_I_PD
+        return "I_PD";
+    case 5: // SnpRespData_SC_PD
+        return "SC_PD";
+    case 6: // CompData_UD_PD, SnpRespData_UC_PD, SnpRespData_UC_PD, CopyBackWrData_UD_PD
+        return "U_PD";
+    case 7: // CompData_SD_PD, CopyBackWrData_SD_PD
+        return "SD_PD";
     default:
         return "UNKNOWN_dat_resptype_e";
     }
 }
 
 template <> const char* to_char<rsp_resptype_e>(rsp_resptype_e v) {
-    switch(v) {
-    case rsp_resptype_e::SnpResp_I:
-        return "SnpResp_I";
-    case rsp_resptype_e::SnpResp_SC:
-        return "SnpResp_SC";
-    case rsp_resptype_e::SnpResp_UC:
-        return "SnpResp_UC";
-    // case SnpResp_UD: return "SnpResp_UD";
-    case rsp_resptype_e::SnpResp_SD:
-        return "SnpResp_SD";
+    switch(static_cast<unsigned>(v)) {
+    case 0: // SnpResp_I, Comp_I, SnpRespData_I,
+        return "I";
+    case 1: // SnpResp_SC, Comp_SC, SnpRespData_SC
+        return "SC";
+    case 2: // SnpResp_UC, SnpResp_UD, Comp_UC, SnpRespData_UC, SnpRespData_UD, SnpRespDataPtl_UD, SnpRespDataPtl_UD
+        return "U";
+    case 3: // SnpResp_SD, SnpRespData_SD
+        return "SD";
+    case 4: // SnpRespData_I_PD, SnpRespDataPtl_I_PD
+        return "I_PD";
+    case 5: // SnpRespData_SC_PD
+        return "SC_PD";
+    case 6: // Comp_UD_PD, SnpRespData_UC_PD
+        return "U_PD";
     default:
         return "UNKNOWN_rsp_resptype_e";
     }
